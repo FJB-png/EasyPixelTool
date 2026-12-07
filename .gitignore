@@ -6,3 +6,4 @@ __pycache__/
 /Release/.packaging/
 /Release/Development/
 /Release/EasyPixelTool/
+/Release/*.zip

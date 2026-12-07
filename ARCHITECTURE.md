@@ -45,13 +45,13 @@ python Scripts/main.py
 
 源码运行使用 `Release/Development/AppData/data.json`。首次保存快捷键或访问项目时创建这个文件。
 
-在 Windows x64 的 Python 环境安装 PyInstaller，然后执行打包脚本：
+正式便携包使用 Windows x64 的 Python 3.14.0b1、`Scripts/requirements-release.txt` 中的依赖版本，以及 Visual Studio 2022 x64 CRT REDIST 文件。脚本会通过 vswhere 定位运行库，也可传入 `-CrtDirectory`。
 
 ```powershell
-python -m pip install pyinstaller
+python -m pip install -r Scripts/requirements-release.txt
 powershell -ExecutionPolicy Bypass -File Scripts/build.ps1
 ```
 
-成品位于 `Release/EasyPixelTool/`，包含 `EasyPixelTool.exe`、`EasyPixelExport.exe`、共用的 `_internal`、图标、`AppData` 和 `README.md`。再次打包会保留该目录的 `AppData/data.json`。命令行用法和项目示例见 [README](README.md)。
+成品位于 `Release/EasyPixelTool/`，包含编辑器、命令行导出工具、共用的 `_internal`、图标、`AppData`、`README.md` 和第三方许可。再次打包会保留该目录的 `AppData/data.json`。使用 `-Archive Release/EasyPixelTool-windows-x64.zip` 会从干净的打包目录生成 ZIP，内含空白设置。分发的 Qt 模块由 spec 中的列表限定，发布时同时提供对应的上游源码归档。
 
 安装 `pytest` 后，可用 `python -m pytest -q Scripts/tests` 验证骨骼变换、关键帧、蒙版、导出和无窗口命令行。源码环境可用 `python Scripts/export_cli.py --help` 查看命令。

@@ -4,17 +4,19 @@
 
 ## 从源码运行
 
-下载或克隆本仓库，在仓库根目录运行以下命令。Windows 上可通过打包脚本生成包含编辑器和命令行工具的便携包。
+Windows 用户可从 [GitHub Releases](https://github.com/FJB-png/EasyPixelTool/releases/latest) 下载便携 ZIP。解压整个文件夹后，双击 `EasyPixelTool.exe`。便携版适用于 Windows 10/11 x64，需要支持 OpenGL 的显卡驱动。
+
+要从源码运行，下载或克隆本仓库，在仓库根目录执行以下命令。
 
 ```powershell
 python -m pip install -r Scripts/requirements.txt
 python Scripts/main.py
 ```
 
-打包时先安装 PyInstaller，再运行脚本。成品会生成在 `Release/EasyPixelTool`。
+要复现发布用的 Windows 包，请使用 Windows x64 的 Python 3.14.0b1 和 Visual Studio 2022 的 x64 CRT REDIST 文件。脚本会查找已安装的运行库，也可以通过 `-CrtDirectory` 指定其目录。成品会生成在 `Release/EasyPixelTool`。
 
 ```powershell
-python -m pip install PyInstaller
+python -m pip install -r Scripts/requirements-release.txt
 powershell -ExecutionPolicy Bypass -File Scripts/build.ps1
 ```
 
@@ -123,4 +125,4 @@ powershell -ExecutionPolicy Bypass -File Scripts/build.ps1
 
 ## 许可
 
-本项目的源码和原创资源采用 [0BSD](https://github.com/FJB-png/EasyPixelTool/blob/main/LICENSE)，允许任何人使用、复制、修改和再分发，包括商业用途。PySide6、Qt、Pillow、PyInstaller 等第三方组件各自适用其原有许可。
+本项目的源码和原创资源采用 [0BSD](https://github.com/FJB-png/EasyPixelTool/blob/main/LICENSE)，允许任何人使用、复制、修改和再分发，包括商业用途。便携包使用按 LGPLv3 分发的 Qt、PySide6 和 Shiboken 动态库。完整第三方许可、对应软件下载地址和替换动态库的说明位于 [LICENSES/README.txt](LICENSES/README.txt)。

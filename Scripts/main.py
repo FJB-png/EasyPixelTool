@@ -63,10 +63,9 @@ def application(args):
     app.setStyle("Fusion")
     app.setStyleSheet(STYLE)
     translations = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
-    for name in ("qtbase_zh_CN", "qt_zh_CN"):
-        translator = QTranslator(app)
-        if translator.load(name, translations):
-            app.installTranslator(translator)
+    translator = QTranslator(app)
+    if translator.load("qtbase_zh_CN", translations):
+        app.installTranslator(translator)
     return app
 
 
